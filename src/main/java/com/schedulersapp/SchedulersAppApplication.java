@@ -1,13 +1,12 @@
 package com.schedulersapp;
 
-import com.schedulersapp.service.AsyncCallerService;
+import com.schedulersapp.service.MainService;
 import lombok.AllArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
-import org.springframework.web.bind.annotation.GetMapping;
 
 @AllArgsConstructor
 @SpringBootApplication
@@ -15,7 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 @EnableAsync
 public class SchedulersAppApplication implements CommandLineRunner {
 
-    private final AsyncCallerService asyncCallerService;
+    private final MainService mainService;
 
     public static void main(String[] args) {
         SpringApplication.run(SchedulersAppApplication.class, args);
@@ -23,7 +22,6 @@ public class SchedulersAppApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        System.out.println("🚀 აპლიკაცია გაეშვა!");
-        asyncCallerService.callCalculation();
+        mainService.doSomething();
     }
 }
